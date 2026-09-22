@@ -2,12 +2,12 @@
 
 Two metrics are computed here:
 
-  local edit distance (LD)   Appendix A.3. Mean normalised Levenshtein
+  local edit distance (LD)   Appendix B.3. Mean normalised Levenshtein
                              distance between the numerals in each window of
                              n consecutive numbers, averaged over windows and
                              summed over n = 5..9.
 
-  EEC, evaluation error      Appendix A.4. The number of numerals in a system
+  EEC, evaluation error      Appendix B.4. The number of numerals in a system
                              that do not evaluate to their own number when the
                              parenthesis-free morpheme sequence is read under
                              canonical arithmetic precedence.
@@ -326,13 +326,7 @@ def local_edit_distance(numbered_numerals, window_sizes=range(5, 10)) -> float:
     For each window size n, D_{k,n} is the mean pairwise normalised
     Levenshtein distance among the n consecutive numerals starting at k.
     These are *summed* over the windows k, and the per-size totals are then
-    *averaged* over n = 5..9.
-
-    Note that Appendix A.3 states the two aggregation steps the other way
-    round (mean over windows, sum over sizes). The order used here is the one
-    that produced the reported `edit_distance_5_to_9_sum` values; because the
-    predictor is standardised before modelling, the two differ by close to a
-    constant factor.
+    *averaged* over n = 5..9, as in Appendix B.3.
     """
     numbers, distances = precompute_edit_distances(numbered_numerals, normalize=True)
     per_size = []

@@ -5,7 +5,7 @@ set -euo pipefail
 
 LANGS="${1:-human}"
 
-# Experiment 1: power-law train, power-law test (Section 4.1, Appendix B)
+# Experiment 1: power-law train, power-law test (Section 4.1, Appendix C)
 python -u learnability.py --type_of_languages "$LANGS" --exponential --test_distr exponential
 python -u learnability.py --type_of_languages "$LANGS" --exponential --test_distr exponential --SL
 

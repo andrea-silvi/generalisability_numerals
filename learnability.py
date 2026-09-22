@@ -1,3 +1,4 @@
+import glob
 import os
 from utils import *
 from models import *
@@ -29,11 +30,12 @@ def calculate_learnability_opt_languages(n_samples=None, use_exponential=False, 
     languages_already_done = []
 
     data_files = {
-        "human": "data/numerals_human.csv",
-        "human-like": "data/numerals_human-like.csv",
-        "artificial": "data/numerals_artificial.csv",
+        "human": ["data/numerals_human.csv"],
+        "human-like": ["data/numerals_human-like.csv"],
+        # split over several files to stay under GitHub's file-size limit
+        "artificial": sorted(glob.glob("data/numerals_artificial/*.csv")),
     }
-    df = pd.read_csv(data_files[language_set])
+    df = pd.concat([pd.read_csv(f, dtype={"numeral": str}) for f in data_files[language_set]], ignore_index=True)
     languages = df['language'].unique().tolist() 
     if indices is not None:
         indices = [int(i) for i in indices.split('-')]

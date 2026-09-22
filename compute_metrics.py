@@ -5,6 +5,7 @@ Reads a numeral-data CSV (columns: language, numeral, number, language_type)
 and writes one row per system with the six predictors reported in the paper.
 
     python compute_metrics.py data/numerals_human.csv -o human_metrics.csv
+    python compute_metrics.py data/numerals_artificial/*.csv -o artificial_metrics.csv
 
 Four of the six come straight off the minimal-DFA grammar; the other two are
 in metrics.py. Learnability itself is produced by learnability.py, not here.
@@ -64,11 +65,15 @@ def metrics_for(numbered_numerals: list[tuple[int, str]]) -> dict[str, float]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, help="numeral-data CSV")
+    parser.add_argument("input", type=Path, nargs="+", help="one or more numeral-data CSVs")
     parser.add_argument("-o", "--output", type=Path, default=Path("language_metrics.csv"))
     args = parser.parse_args()
 
-    systems, types = read_systems(args.input)
+    systems, types = {}, {}
+    for path in args.input:
+        file_systems, file_types = read_systems(path)
+        systems.update(file_systems)
+        types.update(file_types)
     with args.output.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS)
         writer.writeheader()

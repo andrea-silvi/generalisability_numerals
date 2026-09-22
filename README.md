@@ -1,7 +1,7 @@
 # Why are numeral systems regular? The roles of learnability and generalisability
 
 Code accompanying the ICLR 2027 submission. It contains everything needed to
-reproduce the learnability experiments (Section 4.1, Section 4.2, Appendix B)
+reproduce the learnability experiments (Section 4.1, Section 4.2, Appendix C)
 and to recompute the formal metrics defined in Section 3.3, plus the
 regression of learnability on those metrics.
 
@@ -17,7 +17,7 @@ regression of learnability on those metrics.
 | `reward.py` | The bounded exponentially-decaying reward of Section 3.2. |
 | `trainer_results.py` | Per-epoch reward and accuracy accumulator. |
 | `numeral_grammar/` | Minimal-DFA grammar inference from prior work. Supplies irregularity, processing complexity and lexicon size. |
-| `metrics.py` | Local edit distance (Appendix A.3) and evaluation error count under PEMDAS (Appendix A.4). |
+| `metrics.py` | Local edit distance (Appendix B.3) and evaluation error count under PEMDAS (Appendix B.4). |
 | `compute_metrics.py` | Driver: reads a numeral-data CSV, writes the six Section 3.3 predictors per system. |
 | `regression code/` | R scripts for the regression of learnability on the six predictors, their input data, and the patched `projpred` they need. See [Regression](#regression). |
 
@@ -28,7 +28,7 @@ Both experiments train on a power-law distribution over numbers,
 They differ only in the test distribution.
 
 ```bash
-# Experiment 1 (Section 4.1, Appendix B): power-law train, power-law test
+# Experiment 1 (Section 4.1, Appendix C): power-law train, power-law test
 python learnability.py --type_of_languages human --exponential --test_distr exponential
 
 # Experiment 2 (Section 4.2, the main result): power-law train, uniform test
@@ -58,8 +58,8 @@ python learnability.py --type_of_languages human --exponential --test_distr unif
 | `--type_of_languages` | Reads | Systems |
 | --- | --- | --- |
 | `human` | `data/numerals_human.csv` | All 60 human systems, including the corrections of Footnote 1 |
-| `human-like` | `data/numerals_human-like.csv` | 55 of the 73 human-like systems |
-| `artificial` | `data/numerals_artificial.csv` | A sample of 392 of the 20,599 artificial systems |
+| `human-like` | `data/numerals_human-like.csv` | All 73 human-like systems |
+| `artificial` | `data/numerals_artificial/*.csv` | All 20,599 artificial systems |
 
 Runs are resumable. Results are appended to
 `results/learnability_ICLR_train_exp_test_<test_distr>[_SL]_<type_of_languages>/learnability_all_languages.csv`
@@ -80,6 +80,7 @@ for all 20,732 systems. To recompute them from the numeral forms:
 
 ```bash
 python compute_metrics.py data/numerals_human.csv -o human_metrics.csv
+python compute_metrics.py data/numerals_artificial/*.csv -o artificial_metrics.csv
 ```
 
 Irregularity, processing complexity, average numeral length and lexicon size
@@ -167,6 +168,6 @@ the 3,738 rows (the `_z` columns). The columns correspond to
 `data/language_metrics.csv` is the analysis table: one row per system, the
 paper's three categories (60 human, 73 human-like, 20,599 artificial), the
 six predictors, and the learnability AUCs for all four conditions. The
-morphosyntactic forms are in `data/numerals_*.csv`, complete for the human
-systems and sampled for the rest. See `data/README.md` for the column
+morphosyntactic forms of all 20,732 systems are in `data/numerals_human.csv`,
+`data/numerals_human-like.csv` and `data/numerals_artificial/`. See `data/README.md` for the column
 mapping between the paper's notation and these files.
