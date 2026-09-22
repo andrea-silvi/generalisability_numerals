@@ -1,0 +1,9 @@
+# Experiments
+torch>=2.0
+numpy>=1.24
+pandas>=2.0
+
+# Minimal-DFA inference used by numeral_grammar (irregularity and
+# processing-complexity measures)
+automata-lib==9.0.0
+tqdm>=4.66
