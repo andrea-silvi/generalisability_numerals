@@ -34,6 +34,15 @@ Two notes on names carried over from the source data. What the code calls
 regular — and is renamed here accordingly. What the code calls
 `morphosyntactic_complexity` is average numeral length.
 
+## heldout_systems.csv
+
+The 3,625 unique systems of the regression sample (Section 4.3), used in
+Experiment 3 (Section 4.4): `language`, `language_set` and
+`n_regression_rows`, the number of rows the system has in the regression
+data (113 systems appear more than once there). `heldout_learnability.py
+--prepare` collects their forms from the files below into
+`heldout_forms.csv`, which is not shipped.
+
 ## numerals_human.csv, numerals_human-like.csv, numerals_artificial/
 
 The morphosyntactic forms: one row per (system, number) with columns
